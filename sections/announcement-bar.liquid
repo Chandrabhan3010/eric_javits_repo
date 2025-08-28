@@ -21,9 +21,14 @@
 <div
   class="utility-bar color-{{ section.settings.color_scheme }} gradient{% if section.settings.show_line_separator and section.blocks.size > 0 %} utility-bar--bottom-border{% elsif section.settings.show_line_separator and section.settings.show_social and social_icons%} utility-bar--bottom-border-social-only{% endif %}{% if section.settings.enable_country_selector or section.settings.enable_language_selector %} header-localization{% endif %}"
 >
-  <div class="page-width utility-bar__grid{% if announcement_bar and language_country_selector or section.settings.show_social and social_icons %} utility-bar__grid--3-col{% elsif language_country_selector or section.settings.show_social and social_icons %} utility-bar__grid--2-col{% endif %}">
+  <div
+    class="
+      page-width utility-bar__grid{% if announcement_bar and language_country_selector or section.settings.show_social and social_icons %} utility-bar__grid--3-col{% elsif language_country_selector or section.settings.show_social and social_icons %} utility-bar__grid--2-col{% endif %}
+      {% if section.settings.enable_country_selector == false %} no_localization{% endif %}{% if section.settings.show_icon_right %} icons_right{% endif %}
+    "
+  >
     {%- if section.settings.show_social and social_icons -%}
-      {%- render 'social-icons' -%}
+      {%- render 'social-icons', social_text: section.settings.social_text, show_text: section.settings.show_text_icons -%}
     {%- endif -%}
     {%- if section.blocks.size == 1 -%}
       <div
@@ -136,6 +141,7 @@
         </style>
       {%- endif -%}
     {%- endif -%}
+    {% comment %} localization div {% endcomment %}
     <div class="localization-wrapper">
       {%- if section.settings.enable_country_selector and localization.available_countries.size > 1 -%}
         <localization-form class="small-hide medium-hide">
@@ -159,6 +165,7 @@
         </localization-form>
       {%- endif -%}
     </div>
+    {% comment %} localization div ends {% endcomment %}
   </div>
 </div>
 
@@ -186,13 +193,13 @@
       "unit": "s",
       "label": "t:sections.announcement-bar.settings.change_slides_speed.label",
       "default": 5
-    },    
+    },
     {
       "type": "color_scheme",
       "id": "color_scheme",
       "label": "t:sections.all.colors.label",
       "default": "scheme-4"
-    },  
+    },
     {
       "type": "checkbox",
       "id": "show_line_separator",
@@ -205,14 +212,31 @@
     },
     {
       "type": "paragraph",
-         "content": "t:sections.announcement-bar.settings.paragraph.content"
-    },             
+      "content": "t:sections.announcement-bar.settings.paragraph.content"
+    },
     {
       "type": "checkbox",
       "id": "show_social",
       "default": false,
       "label": "t:sections.announcement-bar.settings.show_social.label",
       "info": "t:sections.announcement-bar.settings.show_social.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_text_icons",
+      "label": "Show text before icons"
+    },
+    {
+      "type": "text",
+      "id": "social_text",
+      "label": "Text before social icons",
+      "visible_if": "{{ section.settings.show_text_icons }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_icon_right",
+      "label": "Show social icons on right",
+      "visible_if": "{{ section.settings.enable_country_selector == false }}"
     },
     {
       "type": "checkbox",
